@@ -131,7 +131,7 @@
       }
       .actions button:active { background: #c32740; transform: translateY(2px); }
     </style>
-    <script type="module" crossorigin src="./assets/index-Cvyq9C43.js"></script>
+    <script type="module" crossorigin src="./assets/index-hFWCHYDG.js"></script>
   </head>
   <body>
     <div id="console">
@@ -162,7 +162,7 @@
         if (location.search.indexOf('touch') !== -1 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) {
           document.body.classList.add('mobile');
         }
-        var map = { up: 38, down: 40, left: 37, right: 39, jump: 90, fire: 88, select: 66, start: 13 };
+        var map = { up: 90, down: 40, left: 37, right: 39, jump: 88, fire: 67, select: 66, start: 13 };
         document.querySelectorAll('#controls button').forEach(function (btn) {
           var kc = map[btn.getAttribute('data-key')];
           var down = function (e) { e.preventDefault(); window.dispatchEvent(new KeyboardEvent('keydown', { keyCode: kc })); };
