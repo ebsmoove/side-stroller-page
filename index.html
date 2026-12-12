@@ -2,92 +2,99 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" href="data:," />
     <title>The Dark Cowboy</title>
     <style>
-      :root {
-        --gold: #f8b800;
-        --grey: #bcbcbc;
-      }
-      * { box-sizing: border-box; }
       html, body {
         margin: 0;
         padding: 0;
         height: 100%;
         background: #000;
-        color: #fff;
-        font-family: 'Courier New', monospace;
+        overflow: hidden;
       }
-      #layout { display: flex; height: 100vh; width: 100%; }
-      #sidebar {
-        width: 250px;
-        flex: 0 0 250px;
-        background: #1a1a2e;
-        border-right: 4px solid #333;
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        overflow-y: auto;
-      }
-      /* The cover, framed like an NES cartridge. */
-      #cartridge {
-        background: #bcbcbc;
-        border: 6px solid #7c7c7c;
-        border-radius: 4px;
-        padding: 6px;
-        box-shadow: 0 4px 0 #000;
-      }
-      #cartridge img { width: 100%; display: block; image-rendering: pixelated; }
-      #title-logo {
-        color: var(--gold);
-        font-weight: bold;
-        font-size: 22px;
-        line-height: 1.1;
-        text-align: center;
-        text-shadow: 2px 2px 0 #000;
-      }
-      #title-logo .sub { font-size: 10px; color: #bcbcbc; letter-spacing: 1px; }
-      h2 {
-        font-size: 12px;
-        letter-spacing: 3px;
-        color: var(--gold);
-        margin: 0;
-        border-bottom: 1px solid #444;
-        padding-bottom: 4px;
-      }
-      .ctrl { display: flex; justify-content: space-between; font-size: 11px; padding: 3px 0; }
-      .ctrl b { color: var(--grey); font-weight: bold; }
-      .ctrl span { color: #999; text-align: right; }
-      #game { flex: 1; height: 100%; min-width: 0; }
+      #game { position: absolute; inset: 0; }
       #game canvas { image-rendering: pixelated; }
-      @media (max-width: 720px) {
-        #layout { flex-direction: column; }
-        #sidebar {
-          width: 100%; flex: 0 0 auto; flex-direction: row; flex-wrap: wrap;
-          align-items: flex-start; max-height: 190px; gap: 8px; border-right: none;
-          border-bottom: 4px solid #333;
-        }
-        #cartridge { width: 100px; flex: 0 0 100px; }
-        #title-logo { font-size: 16px; }
+
+      /* Mobile touch controls: shown only on touch devices (or ?touch=1). */
+      #touch-controls {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 34vh;
+        display: none;
+        z-index: 10;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 22px;
+        background: rgba(0, 0, 0, 0.35);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dpad {
+        display: grid;
+        grid-template-columns: repeat(3, 56px);
+        grid-template-rows: repeat(3, 56px);
+        gap: 3px;
+      }
+      .dpad button, .actions button {
+        background: #222;
+        color: #fff;
+        border: 2px solid #555;
+        border-radius: 8px;
+        font-size: 20px;
+        font-family: 'Courier New', monospace;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .dpad button:active, .actions button:active { background: #f8b800; color: #000; }
+      .dpad .up    { grid-column: 2; grid-row: 1; }
+      .dpad .left  { grid-column: 1; grid-row: 2; }
+      .dpad .right { grid-column: 3; grid-row: 2; }
+      .dpad .down  { grid-column: 2; grid-row: 3; }
+      .actions { display: flex; gap: 18px; align-items: center; }
+      .actions button { width: 74px; height: 74px; border-radius: 50%; font-weight: bold; font-size: 22px; }
+
+      @media (pointer: coarse) {
+        #touch-controls { display: flex; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CxG-PU-D.js"></script>
+    <script type="module" crossorigin src="./assets/index-mym63676.js"></script>
   </head>
   <body>
-    <div id="layout">
-      <div id="sidebar">
-        <div id="cartridge"><img src="assets/cover.png" alt="The Dark Cowboy cover art" /></div>
-        <div id="title-logo">THE DARK COWBOY<div class="sub">SOUTHERN ONTARIO HARDCORE PUNK</div></div>
-        <h2>CONTROLS</h2>
-        <div class="ctrl"><b>MOVE</b><span>Arrows / WASD · D-pad / stick</span></div>
-        <div class="ctrl"><b>AIM</b><span>Up / Down (8-way)</span></div>
-        <div class="ctrl"><b>JUMP</b><span>Z or J · A button</span></div>
-        <div class="ctrl"><b>THROW KNIFE</b><span>hold X or K · B / X button</span></div>
-        <div class="ctrl"><b>MUSIC</b><span>M (mute)</span></div>
+    <div id="game"></div>
+    <div id="touch-controls">
+      <div class="dpad">
+        <button class="up" data-key="up">▲</button>
+        <button class="left" data-key="left">◀</button>
+        <button class="right" data-key="right">▶</button>
+        <button class="down" data-key="down">▼</button>
       </div>
-      <div id="game"></div>
+      <div class="actions">
+        <button data-key="jump">A</button>
+        <button data-key="fire">B</button>
+      </div>
     </div>
+    <script>
+      (function () {
+        // Allow desktop testing via ?touch=1
+        if (location.search.indexOf('touch') !== -1) {
+          document.getElementById('touch-controls').style.display = 'flex';
+        }
+        var map = { up: 38, down: 40, left: 37, right: 39, jump: 90, fire: 88 };
+        document.querySelectorAll('#touch-controls button').forEach(function (btn) {
+          var kc = map[btn.getAttribute('data-key')];
+          var down = function (e) { e.preventDefault(); window.dispatchEvent(new KeyboardEvent('keydown', { keyCode: kc })); };
+          var up = function (e) { e.preventDefault(); window.dispatchEvent(new KeyboardEvent('keyup', { keyCode: kc })); };
+          btn.addEventListener('touchstart', down, { passive: false });
+          btn.addEventListener('touchend', up);
+          btn.addEventListener('touchcancel', up);
+          btn.addEventListener('mousedown', down);
+          btn.addEventListener('mouseup', up);
+          btn.addEventListener('mouseleave', up);
+        });
+      })();
+    </script>
   </body>
 </html>
