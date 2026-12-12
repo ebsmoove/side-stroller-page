@@ -6,6 +6,7 @@
     <link rel="icon" href="data:," />
     <title>The Dark Cowboy</title>
     <style>
+      * { box-sizing: border-box; }
       html, body {
         margin: 0;
         padding: 0;
@@ -13,77 +14,156 @@
         background: #000;
         overflow: hidden;
       }
-      #game { position: absolute; inset: 0; }
+      #console { height: 100%; }
+      #screen { height: 100%; }
+      #game { height: 100%; }
       #game canvas { image-rendering: pixelated; }
+      #brand, #controls { display: none; }
 
-      /* Mobile touch controls: shown only on touch devices (or ?touch=1). */
-      #touch-controls {
-        position: absolute;
-        left: 0; right: 0; bottom: 0;
-        height: 34vh;
-        display: none;
-        z-index: 10;
-        justify-content: space-between;
+      /* ---- Mobile: "Super Boshtendo" handheld shell ---- */
+      body.mobile {
+        background: #1a1a1a;
+        display: flex;
         align-items: center;
-        padding: 8px 22px;
-        background: rgba(0, 0, 0, 0.35);
+        justify-content: center;
+      }
+      body.mobile #console {
+        width: 100vw;
+        height: 100vh;
+        max-width: 470px;
+        background: #c9c9c6;
+        border-radius: 20px 20px 60px 20px;
+        box-shadow: inset 0 0 0 4px #a5a5a2, 0 14px 40px rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        padding: 14px;
+      }
+      body.mobile #screen {
+        flex: 1;
+        min-height: 0;
+        background: #2b2b2b;
+        border: 5px solid #1c1c1c;
+        border-radius: 12px;
+        position: relative;
+      }
+      body.mobile #game { position: absolute; inset: 0; }
+      body.mobile #brand {
+        display: block;
+        text-align: center;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        font-size: 20px;
+        color: #1a1a1a;
+        letter-spacing: 3px;
+        margin: 10px 0 2px;
+      }
+      body.mobile #brand .sub {
+        display: block;
+        font-size: 9px;
+        color: #555;
+        letter-spacing: 2px;
+      }
+      body.mobile #controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 8px 8px;
+      }
+
+      .dpad {
+        display: grid;
+        grid-template-columns: repeat(3, 46px);
+        grid-template-rows: repeat(3, 46px);
+        gap: 2px;
+      }
+      .dpad button {
+        background: #2f2f2f;
+        color: #ddd;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
         -webkit-tap-highlight-color: transparent;
       }
-      .dpad {
-        display: grid;
-        grid-template-columns: repeat(3, 56px);
-        grid-template-rows: repeat(3, 56px);
-        gap: 3px;
-      }
-      .dpad button, .actions button {
-        background: #222;
-        color: #fff;
-        border: 2px solid #555;
-        border-radius: 8px;
-        font-size: 20px;
-        font-family: 'Courier New', monospace;
-        touch-action: none;
-        cursor: pointer;
-      }
-      .dpad button:active, .actions button:active { background: #f8b800; color: #000; }
+      .dpad button:active { background: #555; }
       .dpad .up    { grid-column: 2; grid-row: 1; }
       .dpad .left  { grid-column: 1; grid-row: 2; }
       .dpad .right { grid-column: 3; grid-row: 2; }
       .dpad .down  { grid-column: 2; grid-row: 3; }
-      .actions { display: flex; gap: 18px; align-items: center; }
-      .actions button { width: 74px; height: 74px; border-radius: 50%; font-weight: bold; font-size: 22px; }
 
-      @media (pointer: coarse) {
-        #touch-controls { display: flex; }
+      .center-btns { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+      .center-btns button {
+        background: #3a3a3a;
+        color: #ddd;
+        border: none;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 8px 14px;
+        border-radius: 14px;
+        letter-spacing: 1px;
+        transform: rotate(-8deg);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
       }
+      .center-btns button:active { background: #555; }
+
+      .actions { display: flex; gap: 14px; align-items: center; }
+      .actions button {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: #a3162a;
+        color: #fff;
+        border: 2px solid #7a0f1e;
+        font-family: 'Courier New', monospace;
+        font-size: 20px;
+        font-weight: bold;
+        box-shadow: 0 3px 0 #5a0b16;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .actions button:active { background: #c32740; transform: translateY(2px); }
     </style>
-    <script type="module" crossorigin src="./assets/index-By_TKd-D.js"></script>
+    <script type="module" crossorigin src="./assets/index-o3bhujXd.js"></script>
   </head>
   <body>
-    <div id="game"></div>
-    <div id="touch-controls">
-      <div class="dpad">
-        <button class="up" data-key="up">▲</button>
-        <button class="left" data-key="left">◀</button>
-        <button class="right" data-key="right">▶</button>
-        <button class="down" data-key="down">▼</button>
+    <div id="console">
+      <div id="screen">
+        <div id="game"></div>
       </div>
-      <div class="actions">
-        <button data-key="jump">A</button>
-        <button data-key="fire">B</button>
+      <div id="brand">SUPER BOSHTENDO<span class="sub">PORTABLE HARD-CORE SYSTEM</span></div>
+      <div id="controls">
+        <div class="dpad">
+          <button class="up" data-key="up">▲</button>
+          <button class="left" data-key="left">◀</button>
+          <button class="right" data-key="right">▶</button>
+          <button class="down" data-key="down">▼</button>
+        </div>
+        <div class="center-btns">
+          <button data-key="select">SELECT</button>
+          <button data-key="start">START</button>
+        </div>
+        <div class="actions">
+          <button data-key="fire">B</button>
+          <button data-key="jump">A</button>
+        </div>
       </div>
     </div>
     <script>
       (function () {
-        // Allow desktop testing via ?touch=1
-        if (location.search.indexOf('touch') !== -1) {
-          document.getElementById('touch-controls').style.display = 'flex';
+        // Mobile shell: real touch devices, or force with ?touch=1 for desktop testing.
+        if (location.search.indexOf('touch') !== -1 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) {
+          document.body.classList.add('mobile');
         }
-        var map = { up: 38, down: 40, left: 37, right: 39, jump: 90, fire: 88 };
-        document.querySelectorAll('#touch-controls button').forEach(function (btn) {
+        var map = { up: 38, down: 40, left: 37, right: 39, jump: 90, fire: 88, select: 66, start: 13 };
+        document.querySelectorAll('#controls button').forEach(function (btn) {
           var kc = map[btn.getAttribute('data-key')];
           var down = function (e) { e.preventDefault(); window.dispatchEvent(new KeyboardEvent('keydown', { keyCode: kc })); };
           var up = function (e) { e.preventDefault(); window.dispatchEvent(new KeyboardEvent('keyup', { keyCode: kc })); };
