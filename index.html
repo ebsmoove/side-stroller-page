@@ -19,7 +19,7 @@
       #game canvas { image-rendering: pixelated; }
       #controls { display: none; }
 
-      /* ---- Mobile: "Super Boshtendo" — photo-real Game Boy, game in its screen ---- */
+      /* ---- Mobile: "Super Boshtendo" — leather + stainless steel handheld, edge-to-edge ---- */
       body.mobile {
         background: #000;
         display: flex;
@@ -27,17 +27,18 @@
         justify-content: center;
       }
       body.mobile #console {
-        width: min(100vw, calc(100vh * 0.671));
-        aspect-ratio: 1696 / 2528;
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
         background: #000 url('assets/gameboy.jpg') no-repeat center / 100% 100%;
-        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
       }
       body.mobile #game {
         position: absolute;
-        left: 31.5%;
-        top: 21.3%;
-        width: 37.4%;
-        height: 23.5%;
+        left: 24.7%;
+        top: 12.7%;
+        width: 50.7%;
+        height: 26.5%;
       }
       body.mobile #game canvas { image-rendering: pixelated; }
       body.mobile #controls {
@@ -47,47 +48,41 @@
         z-index: 3;
       }
 
-      /* Transparent touch zones over the device's drawn buttons. */
+      /* Transparent touch zones over the drawn buttons; crisp labels sit on the
+         blank steel buttons so they read as engraved rather than double-printed. */
       body.mobile .zone {
         position: absolute;
         background: transparent;
         border: none;
         padding: 0;
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-tap-highlight-color: transparent;
-      }
-      body.mobile .zone:active { background: rgba(255, 255, 255, 0.14); }
-      body.mobile .zone.up    { left: 11%; top: 49.5%; width: 11%; height: 11%; }
-      body.mobile .zone.down  { left: 11%; top: 71.5%; width: 11%; height: 11%; }
-      body.mobile .zone.left  { left: 0%;  top: 60.5%; width: 11%; height: 11%; }
-      body.mobile .zone.right { left: 22%; top: 60.5%; width: 11%; height: 11%; }
-      body.mobile .zone.a { left: 71%; top: 56%; width: 16%; height: 10.7%; border-radius: 50%; }
-      body.mobile .zone.b { left: 55%; top: 68%; width: 16%; height: 10.7%; border-radius: 50%; }
-
-      body.mobile .pill {
-        position: absolute;
-        background: rgba(28, 28, 28, 0.92);
-        color: #cfcfcf;
-        border: none;
-        border-radius: 5px;
+        color: #1c1c1c;
         font-family: 'Courier New', monospace;
-        font-size: 9px;
         font-weight: bold;
-        letter-spacing: 1px;
-        padding: 0;
-        transform: rotate(-8deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
         -webkit-tap-highlight-color: transparent;
       }
-      body.mobile .pill:active { background: rgba(96, 96, 96, 0.95); }
-      body.mobile .pill[data-key="select"] { left: 33%; top: 77%; width: 14%; height: 5.5%; }
-      body.mobile .pill[data-key="start"]  { left: 53%; top: 77%; width: 14%; height: 5.5%; }
+      body.mobile .zone:active { background: rgba(255, 255, 255, 0.16); }
+
+      /* D-pad (plus shape, lower-left). */
+      body.mobile .zone.up    { left: 17.4%; top: 59.0%; width: 8.5%; height: 5%; }
+      body.mobile .zone.down  { left: 17.4%; top: 68.4%; width: 8.5%; height: 5%; }
+      body.mobile .zone.left  { left: 8.8%;  top: 63.8%; width: 8.5%; height: 5%; }
+      body.mobile .zone.right { left: 25.6%; top: 63.8%; width: 8.5%; height: 5%; }
+
+      /* A (knives) and B (arrows), lower-right. */
+      body.mobile .zone.a { left: 80.0%; top: 60.7%; width: 11%; height: 6.2%; border-radius: 50%; font-size: 20px; }
+      body.mobile .zone.b { left: 63.0%; top: 64.0%; width: 11%; height: 6.2%; border-radius: 50%; font-size: 20px; }
+
+      /* START / SELECT pills, lower-center. */
+      body.mobile .zone.sel { left: 37.0%; top: 80.5%; width: 10%; height: 3.5%; font-size: 8px; }
+      body.mobile .zone.st  { left: 52.5%; top: 80.5%; width: 10%; height: 3.5%; font-size: 8px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-hFWCHYDG.js"></script>
+    <script type="module" crossorigin src="./assets/index-DYo1WHWw.js"></script>
   </head>
   <body>
     <div id="console">
@@ -97,10 +92,10 @@
         <button class="zone down" data-key="down"></button>
         <button class="zone left" data-key="left"></button>
         <button class="zone right" data-key="right"></button>
-        <button class="zone a" data-key="jump"></button>
-        <button class="zone b" data-key="fire"></button>
-        <button class="pill" data-key="select">SELECT</button>
-        <button class="pill" data-key="start">START</button>
+        <button class="zone a" data-key="jump">A</button>
+        <button class="zone b" data-key="fire">B</button>
+        <button class="zone sel" data-key="select">SELECT</button>
+        <button class="zone st" data-key="start">START</button>
       </div>
     </div>
     <script>
